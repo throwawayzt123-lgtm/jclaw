@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { Block } from "./blog";
 import { PILLARS, ADR_STAGES, GROUP, SITE } from "./site";
 import { toDialable } from "./utils";
 
@@ -10,7 +11,7 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.jaycee
 
 export const abs = (path = "/") => `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
 
-export const LOGO_URL = abs("/images/logo/jay-cee-law-chamber-logo.png");
+export const LOGO_URL = abs("/images/logo/jclaw-logo-black.png");
 export const OG_DEFAULT = abs("/og-image.jpg");
 
 export const BRAND = "Jay-Cee Law Chamber";
@@ -225,7 +226,87 @@ export function articleSchema(p: {
     inLanguage: "en-PK",
     keywords: p.keywords.join(", "),
     mainEntityOfPage: { "@type": "WebPage", "@id": abs(p.path) },
-    author: { "@type": "Organization", name: BRAND, url: SITE_URL },
+    author: authorEntity(),
     publisher: { "@type": "Organization", "@id": ORG_ID, name: BRAND, logo: { "@type": "ImageObject", url: LOGO_URL } },
+  };
+}
+
+/* ───────────────── AEO / GEO: answer-engine and generative-engine schema ───────────────── */
+
+/**
+ * Marks the page's single clearest "direct answer" block as `speakable`, so
+ * voice assistants and AI answer engines (Google Assistant, AI Overviews,
+ * Siri, etc.) can extract and read it aloud verbatim. Pass the CSS selector(s)
+ * of the element(s) that already contain a concise, self-contained answer —
+ * e.g. a page's lead paragraph or its "key takeaways" list — never the whole
+ * page, which dilutes the signal.
+ */
+export function speakableSchema(cssSelectors: string[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: cssSelectors,
+    },
+    url: SITE_URL,
+  };
+}
+
+/**
+ * Derives HowTo schema from a blog post's first ordered-list ("ol") content
+ * block, using the nearest preceding h2 as the HowTo's name. Returns null
+ * when a post has no step-by-step section — not every article is a
+ * procedure, and forcing HowTo onto prose would be inaccurate structured
+ * data, which answer engines penalise more than having no HowTo at all.
+ */
+/** Short, word-safe label for a HowToStep's `name` — never cuts mid-word. */
+function stepLabel(text: string, max = 80) {
+  // Prefer the clause before an em-dash/hyphen or the first sentence, whichever is shorter.
+  const clause = text.split(/\s[—-]\s/)[0].split(/(?<=[.;:])\s/)[0].trim();
+  if (clause.length <= max) return clause;
+  const truncated = clause.slice(0, max);
+  const lastSpace = truncated.lastIndexOf(" ");
+  return `${lastSpace > 0 ? truncated.slice(0, lastSpace) : truncated}…`;
+}
+
+export function howToFromPost(post: { title: string; content: readonly Block[]; description: string }) {
+  let heading = post.title;
+  for (const block of post.content) {
+    if (block.t === "h2") heading = block.text;
+    if (block.t === "ol") {
+      return {
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        name: heading,
+        description: post.description,
+        step: block.items.map((text, i) => ({
+          "@type": "HowToStep",
+          position: i + 1,
+          name: stepLabel(text),
+          text,
+        })),
+      };
+    }
+  }
+  return null;
+}
+
+/**
+ * A generic "Advocate" entity representing the chamber's advocates as a
+ * group, for E-E-A-T (Experience, Expertise, Authoritativeness,
+ * Trustworthiness) signals in article authorship. No individual lawyer's
+ * name was supplied, so this stays organisation-level; replace with named
+ * Person/Attorney entities (bar council registration, years called, etc.)
+ * once the client provides them — named authors are a stronger E-E-A-T
+ * signal than an organisation byline alone.
+ */
+export function authorEntity() {
+  return {
+    "@type": "Organization",
+    name: BRAND,
+    url: SITE_URL,
+    jobTitle: "Advocates & Legal Consultants",
+    memberOf: { "@type": "Organization", name: "Lahore High Court Bar" },
   };
 }

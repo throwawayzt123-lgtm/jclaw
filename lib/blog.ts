@@ -179,13 +179,13 @@ export const POSTS: Post[] = [
     service: { label: "ADR services", href: "/services/adr" },
   },
 
-  /* ───────────────────────────── 3 · Banking ───────────────────────────── */
+  /* ───────────────────────────── 3 · Banking ───────────────────────────── */             
   {
     slug: "loan-recovery-banking-courts-pakistan-guide",
     title: "Loan Recovery in Pakistan: How Banking Courts Work for Banks and Borrowers",
     metaTitle: "Loan Recovery in Pakistan: How Banking Courts Work",
     description:
-      "A guide to loan recovery in Pakistan under the Financial Institutions (Recovery of Finances) Ordinance 2001: banking court procedure, leave to defend, execution and options for borrowers.",
+      "How loan recovery works in Pakistan under the Financial Institutions (Recovery of Finances) Ordinance 2001: banking court procedure and leave to defend.",
     excerpt:
       "Default on a bank facility does not end the conversation. Here is how banking courts handle recovery suits, what borrowers can do, and what banks need to get right.",
     category: "Banking Law",
@@ -250,9 +250,9 @@ export const POSTS: Post[] = [
   {
     slug: "khula-divorce-child-custody-pakistan-family-court-guide",
     title: "Khula, Divorce & Child Custody in Pakistan: A Family Court Guide",
-    metaTitle: "Khula, Divorce & Child Custody in Pakistan: Family Court Guide",
+    metaTitle: "Khula, Divorce & Child Custody in Pakistan Guide",
     description:
-      "How khula, divorce (talaq) and child custody work in Pakistan's Family Courts: procedure, key laws, the welfare principle and practical steps for families, including overseas clients.",
+      "How khula, divorce (talaq) and child custody work in Pakistan's Family Courts: procedure, key laws and the welfare principle, including for overseas clients.",
     excerpt:
       "Family disputes are personal and urgent. A clear guide to khula, talaq and custody of children in Pakistan's Family Courts — and what to prepare before you file.",
     category: "Family Law",
@@ -312,7 +312,7 @@ export const POSTS: Post[] = [
     title: "Starting a Company in Pakistan: SECP Registration & Legal Compliance Checklist",
     metaTitle: "Company Registration in Pakistan: SECP & Legal Checklist",
     description:
-      "A practical checklist for company registration in Pakistan with the SECP under the Companies Act 2017: choosing a structure, incorporation steps and ongoing compliance.",
+      "A founder's checklist for company registration in Pakistan with the SECP: choosing a structure, incorporation steps and ongoing compliance duties.",
     excerpt:
       "Choosing the wrong structure or skipping governance basics is costly later. A founder's checklist for SECP company registration and compliance in Pakistan.",
     category: "Corporate Law",
@@ -383,9 +383,9 @@ export const POSTS: Post[] = [
   {
     slug: "recover-money-pakistan-civil-suit-summary-suit-cheque-bounce",
     title: "How to Recover Money in Pakistan: Civil Suit, Summary Suit & Cheque Dishonour",
-    metaTitle: "How to Recover Money in Pakistan: Suit, Summary Suit & Cheque",
+    metaTitle: "How to Recover Money in Pakistan: A Legal Guide",
     description:
-      "Options for recovering unpaid money in Pakistan: legal notice, civil recovery suit, summary suit under Order XXXVII, and cheque dishonour under Section 489-F PPC.",
+      "Options for recovering unpaid money in Pakistan: legal notice, civil recovery suit, summary suit under Order XXXVII, and cheque dishonour claims.",
     excerpt:
       "Owed money and no payment? A practical guide to legal notices, recovery suits, summary suits and cheque dishonour cases in Pakistan — and which route fits.",
     category: "Civil & Commercial",

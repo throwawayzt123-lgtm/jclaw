@@ -4,7 +4,7 @@ import { Container, CtaBand, PageHero, Photo } from "@/components/ui";
 import { ADR_STAGES, IMAGES, PILLARS, SITE } from "@/lib/site";
 import { waLink } from "@/lib/utils";
 import JsonLd from "@/components/JsonLd";
-import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
+import { breadcrumbSchema, pageMetadata, speakableSchema } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Legal Services in Lahore | Litigation & ADR — Jay-Cee Law",
@@ -43,7 +43,7 @@ export default function ServicesPage() {
 
   return (
     <>
-      <JsonLd data={breadcrumbSchema([{"name":"Home","path":"/"},{"name":"Services","path":"/services"}])} />
+      <JsonLd data={[breadcrumbSchema([{"name":"Home","path":"/"},{"name":"Services","path":"/services"}]), speakableSchema(["#page-intro"])]} />
       <PageHero
         eyebrow="Practice Disciplines"
         title="Two wings. One mandate."

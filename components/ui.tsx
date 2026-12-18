@@ -95,7 +95,7 @@ export function PageHero({
         </nav>
         <Eyebrow dark>{eyebrow}</Eyebrow>
         <h1 className="mt-5 max-w-4xl font-serif text-4xl leading-[1.05] font-medium sm:text-5xl lg:text-6xl">{title}</h1>
-        <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/70 sm:text-lg">{intro}</p>
+        <p id="page-intro" className="mt-6 max-w-2xl text-base leading-relaxed text-white/70 sm:text-lg">{intro}</p>
       </Container>
     </section>
   );
@@ -176,9 +176,9 @@ export function Photo({
 }
 
 /** Accessible FAQ list (native <details>, no JS). Pair with faqSchema() for structured data. */
-export function FaqList({ faqs }: { faqs: readonly { q: string; a: string }[] }) {
+export function FaqList({ faqs, id }: { faqs: readonly { q: string; a: string }[]; id?: string }) {
   return (
-    <div className="divide-y divide-neutral-200 rounded-[28px] border border-neutral-200 bg-white">
+    <div id={id} className="divide-y divide-neutral-200 rounded-[28px] border border-neutral-200 bg-white">
       {faqs.map((f) => (
         <details key={f.q} className="group px-6 py-5 sm:px-8">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-serif text-lg font-medium text-neutral-900 marker:hidden [&::-webkit-details-marker]:hidden">

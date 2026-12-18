@@ -3,7 +3,7 @@ import JsonLd from "@/components/JsonLd";
 import { Reveal } from "@/components/motion";
 import { Container, CtaBand, FaqList, PageHero, Photo, SectionHeading } from "@/components/ui";
 import { PILLAR_MEDIA, PILLARS, SITE } from "@/lib/site";
-import { breadcrumbSchema, faqSchema, pageMetadata, serviceSchema } from "@/lib/seo";
+import { breadcrumbSchema, faqSchema, pageMetadata, serviceSchema, speakableSchema } from "@/lib/seo";
 import { waLink } from "@/lib/utils";
 
 const PATH = "/services/litigation";
@@ -41,6 +41,7 @@ export default function LitigationPage() {
             { name: "Litigation Services", path: PATH },
           ]),
           faqSchema(FAQS),
+          speakableSchema(["#faq"]),
         ]}
       />
       <PageHero
@@ -123,7 +124,7 @@ export default function LitigationPage() {
       <section className="bg-white py-20 sm:py-28">
         <Container className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
           <SectionHeading eyebrow="Litigation FAQ" title="Questions about litigation." intro="What clients commonly ask before instructing the chamber." />
-          <FaqList faqs={FAQS} />
+          <FaqList id="faq" faqs={FAQS} />
         </Container>
       </section>
 

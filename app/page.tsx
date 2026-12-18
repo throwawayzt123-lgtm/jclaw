@@ -10,7 +10,7 @@ import { Container, CtaBand, Eyebrow, FaqList, Photo, SectionHeading } from "@/c
 import CountUp from "@/components/CountUp";
 import { POSTS } from "@/lib/blog";
 import { HOME_FAQS, IMAGES, SITE, STATS } from "@/lib/site";
-import { faqSchema, pageMetadata, websiteSchema } from "@/lib/seo";
+import { faqSchema, pageMetadata, speakableSchema, websiteSchema } from "@/lib/seo";
 import { toDialable, waLink } from "@/lib/utils";
 
 export const metadata = pageMetadata({
@@ -36,7 +36,7 @@ export default function HomePage() {
 
   return (
     <>
-      <JsonLd data={[websiteSchema(), faqSchema(HOME_FAQS)]} />
+      <JsonLd data={[websiteSchema(), faqSchema(HOME_FAQS), speakableSchema(["#faq"])]} />
       <Hero />
 
       {/* Position statement */}
@@ -226,7 +226,7 @@ export default function HomePage() {
             intro="Straight answers to what clients ask us most often."
           />
           <Reveal>
-            <FaqList faqs={HOME_FAQS} />
+            <FaqList id="faq" faqs={HOME_FAQS} />
           </Reveal>
         </Container>
       </section>

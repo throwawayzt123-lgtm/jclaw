@@ -546,12 +546,12 @@ export default function Hero() {
             <div className="flex flex-col gap-5">
               <div className="flex items-center gap-3.5">
                 <Image
-                  src="/images/logo/jay-cee-law-chamber-logo.png"
-                  alt="Jay-Cee Law Chamber logo"
-                  width={876}
-                  height={883}
-                  sizes="44px"
-                  className="h-11 w-auto"
+                  src="/images/logo/jclaw-emblem-black.png"
+                  alt="Jay-Cee Law emblem"
+                  width={366}
+                  height={334}
+                  sizes="56px"
+                  className="h-12 w-auto"
                 />
                 <div>
                   <h3 className="font-serif text-xl font-bold text-neutral-900">

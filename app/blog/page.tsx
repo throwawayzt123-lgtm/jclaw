@@ -5,7 +5,7 @@ import { Reveal } from "@/components/motion";
 import { Container, CtaBand, PageHero, Photo } from "@/components/ui";
 import { POSTS, formatDate } from "@/lib/blog";
 import { SITE } from "@/lib/site";
-import { BRAND, abs, breadcrumbSchema, pageMetadata } from "@/lib/seo";
+import { BRAND, abs, breadcrumbSchema, pageMetadata, speakableSchema } from "@/lib/seo";
 import { waLink } from "@/lib/utils";
 
 export const metadata = pageMetadata({
@@ -41,6 +41,7 @@ export default function BlogIndex() {
               datePublished: p.datePublished,
             })),
           },
+          speakableSchema(["#page-intro"]),
         ]}
       />
       <PageHero

@@ -6,7 +6,7 @@ import { Container, CtaBand, Eyebrow, PageHero, Photo, SectionHeading } from "@/
 import { IMAGES, SITE, STATS } from "@/lib/site";
 import { waLink } from "@/lib/utils";
 import JsonLd from "@/components/JsonLd";
-import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
+import { breadcrumbSchema, pageMetadata, speakableSchema } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "About Jay-Cee Law Chamber | Advocates & ADR Specialists, Lahore",
@@ -27,7 +27,7 @@ const VALUES = [
 export default function AboutPage() {
   return (
     <>
-      <JsonLd data={breadcrumbSchema([{"name":"Home","path":"/"},{"name":"About Us","path":"/about"}])} />
+      <JsonLd data={[breadcrumbSchema([{"name":"Home","path":"/"},{"name":"About Us","path":"/about"}]), speakableSchema(["#page-intro"])]} />
       <PageHero
         eyebrow="About the Chamber"
         title="Advocates, corporate counsel & ADR specialists."

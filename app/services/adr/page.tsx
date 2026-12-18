@@ -2,7 +2,7 @@ import AdrExplorer from "@/components/AdrExplorer";
 import JsonLd from "@/components/JsonLd";
 import { Container, CtaBand, FaqList, PageHero, SectionHeading } from "@/components/ui";
 import { ADR_STAGES, SITE } from "@/lib/site";
-import { breadcrumbSchema, faqSchema, pageMetadata, serviceSchema } from "@/lib/seo";
+import { breadcrumbSchema, faqSchema, pageMetadata, serviceSchema, speakableSchema } from "@/lib/seo";
 import { waLink } from "@/lib/utils";
 
 const PATH = "/services/adr";
@@ -40,6 +40,7 @@ export default function AdrPage() {
             { name: "ADR Services", path: PATH },
           ]),
           faqSchema(FAQS),
+          speakableSchema(["#faq"]),
         ]}
       />
       <PageHero
@@ -63,7 +64,7 @@ export default function AdrPage() {
       <section className="bg-white py-20 sm:py-28">
         <Container className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
           <SectionHeading eyebrow="ADR FAQ" title="Common questions about ADR." intro="How private dispute resolution works in Pakistan." />
-          <FaqList faqs={FAQS} />
+          <FaqList id="faq" faqs={FAQS} />
         </Container>
       </section>
 

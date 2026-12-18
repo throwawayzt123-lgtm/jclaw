@@ -7,7 +7,7 @@ import PostCard from "@/components/PostCard";
 import { Container, CtaBand, Eyebrow, FaqList, Photo } from "@/components/ui";
 import { POSTS, formatDate, getPost, relatedPosts, slugify } from "@/lib/blog";
 import { SITE } from "@/lib/site";
-import { articleSchema, breadcrumbSchema, faqSchema, pageMetadata } from "@/lib/seo";
+import { articleSchema, breadcrumbSchema, faqSchema, howToFromPost, pageMetadata, speakableSchema } from "@/lib/seo";
 import { toDialable, waLink } from "@/lib/utils";
 
 export const dynamicParams = false;
@@ -40,6 +40,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   const path = `/blog/${post.slug}`;
   const toc = post.content.filter((b) => b.t === "h2").map((b) => ({ id: slugify(b.text), text: b.text }));
   const related = relatedPosts(post.slug);
+  const howTo = howToFromPost(post);
 
   return (
     <>
@@ -60,6 +61,8 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             { name: post.title, path },
           ]),
           faqSchema(post.faqs),
+          speakableSchema(["#post-excerpt", "#key-takeaways"]),
+          ...(howTo ? [howTo] : []),
         ]}
       />
 
@@ -75,7 +78,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           </nav>
           <Eyebrow dark>{post.category}</Eyebrow>
           <h1 className="mt-5 max-w-4xl font-serif text-3xl leading-[1.1] font-medium sm:text-5xl">{post.title}</h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg">{post.excerpt}</p>
+          <p id="post-excerpt" className="mt-5 max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg">{post.excerpt}</p>
           <p className="mt-6 text-sm text-white/60">
             By {SITE.name} · Published <time dateTime={post.datePublished}>{formatDate(post.datePublished)}</time>
             {post.dateModified !== post.datePublished ? (
@@ -92,7 +95,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
 
       <Container className="grid gap-12 py-14 sm:py-20 lg:grid-cols-[1fr_16rem]">
         <article className="min-w-0 max-w-3xl">
-          <aside className="rounded-3xl border border-maroon/15 bg-maroon/[0.04] p-6 sm:p-7">
+          <aside id="key-takeaways" className="rounded-3xl border border-maroon/15 bg-maroon/[0.04] p-6 sm:p-7">
             <p className="text-[0.625rem] font-bold tracking-[0.18em] text-maroon uppercase">Key takeaways</p>
             <ul className="mt-4 space-y-3 text-sm leading-relaxed text-neutral-800 sm:text-base">
               {post.takeaways.map((t) => (

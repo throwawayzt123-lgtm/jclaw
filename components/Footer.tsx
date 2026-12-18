@@ -9,7 +9,7 @@ const WING2 = ["Negotiation", "Mediation", "Arbitration", "Reconciliation"];
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-x-hidden bg-neutral-950 pt-16 text-white sm:pt-20">
+    <footer className="bg-neutral-950 pt-16 text-white sm:pt-20">
       <Container>
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
@@ -103,9 +103,6 @@ export default function Footer() {
           <p>Advocates &amp; Legal Consultants · Lahore High Court Bar</p>
         </div>
       </Container>
-      <p aria-hidden className="wordmark px-4 text-center select-none">
-        <span className="wordmark-text">JAY-CEE LAW CHAMBER</span>
-      </p>
     </footer>
   );
 }

@@ -10,13 +10,13 @@ export function Logo({ light = false }: { light?: boolean }) {
   return (
     <Link href="/" aria-label="Jay-Cee Law Chamber — home" className="flex shrink-0 items-center">
       <Image
-        src="/images/logo/jay-cee-law-chamber-logo.png"
-        alt="Jay-Cee Law Chamber logo"
-        width={876}
-        height={883}
-        priority
-        sizes="64px"
-        className={light ? "h-20 w-auto brightness-0 invert" : "h-14 w-auto"}
+        src={light ? "/images/logo/jclaw-logo-white.png" : "/images/logo/jclaw-logo-black.png"}
+        alt="Jay-Cee Law — Litigation & ADR Services"
+        width={583}
+        height={509}
+        priority={!light}
+        sizes={light ? "128px" : "80px"}
+        className={light ? "h-28 w-auto" : "h-[3.75rem] w-auto"}
       />
     </Link>
   );

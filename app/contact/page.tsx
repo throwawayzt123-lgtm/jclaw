@@ -4,7 +4,7 @@ import { Container, PageHero } from "@/components/ui";
 import { SITE } from "@/lib/site";
 import { toDialable, waLink } from "@/lib/utils";
 import JsonLd from "@/components/JsonLd";
-import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
+import { breadcrumbSchema, pageMetadata, speakableSchema } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Contact Jay-Cee Law Chamber | DHA Phase 6, Lahore",
@@ -21,7 +21,7 @@ const mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURICom
 export default function ContactPage() {
   return (
     <>
-      <JsonLd data={breadcrumbSchema([{"name":"Home","path":"/"},{"name":"Contact Us","path":"/contact"}])} />
+      <JsonLd data={[breadcrumbSchema([{"name":"Home","path":"/"},{"name":"Contact Us","path":"/contact"}]), speakableSchema(["#page-intro"])]} />
       <PageHero
         eyebrow="Book Consultation"
         title="Speak with the chamber."
